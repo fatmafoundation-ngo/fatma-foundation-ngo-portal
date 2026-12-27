@@ -128,11 +128,6 @@
                         <p id="hdr-reginfo" class="text-[11px] text-slate-600 mt-0.5">Regd. under the Societies Registration Act 21, 1860 (Bihar) • Reg. No.: 312 / 2015-16</p>
                     </div>
                 </div>
-                <div class="hidden md:flex flex-col items-end text-right text-xs text-slate-600 bg-white/80 border border-slate-200 rounded-xl px-4 py-2.5 shadow-sm shrink-0">
-                    <span class="text-[10px] font-bold uppercase tracking-wider text-accent mb-0.5">Registered Office</span>
-                    <p id="hdr-address1" class="font-medium text-slate-700">At-Maharajganj, P.O. Laheriasarai</p>
-                    <p id="hdr-address2" class="text-slate-500">Dist. Darbhanga – 846001, Bihar</p>
-                </div>
             </div>
         </div>
 
@@ -583,6 +578,12 @@
                                 <input type="email" id="rec-email-input" placeholder="Enter registered email" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs">
                             </div>
                             <button type="button" onclick="sendRecoveryEmail()" class="w-full bg-primary text-white py-2 rounded-lg text-xs font-semibold">Send Reset Code to Email</button>
+                            <div id="rec-otp-wrap" class="hidden space-y-2 p-2.5 rounded-lg bg-amber-50 border border-amber-200">
+                                <p class="text-[11px] text-amber-900 font-semibold">Enter the 6-digit code sent to your email and set a new Admin password:</p>
+                                <input type="text" id="rec-otp-input" placeholder="6-digit reset code" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs bg-white">
+                                <input type="password" id="rec-new-pass-input" placeholder="New Admin Access Code" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs bg-white">
+                                <button type="button" onclick="verifyRecoveryOtp()" class="w-full bg-emerald-700 text-white py-1.5 rounded-lg text-xs font-semibold">Verify &amp; Reset Password</button>
+                            </div>
                             <div class="text-center text-[10px] text-slate-400 font-semibold">OR USE BACKUP CODE</div>
                             <div class="flex gap-2">
                                 <input type="password" id="rec-backup-input" placeholder="Enter backup code" class="flex-1 px-3 py-2 border border-slate-300 rounded-lg text-xs">
@@ -605,7 +606,15 @@
                         <button type="button" onclick="openRecordModal('intern')" class="bg-primary text-white px-3 py-1.5 rounded-lg text-xs font-semibold">+ Add Intern</button>
                         <button type="button" onclick="openRecordModal('staff')" class="bg-primary text-white px-3 py-1.5 rounded-lg text-xs font-semibold">+ Add Staff</button>
                         <button type="button" onclick="exportCsv('interns')" class="bg-slate-200 text-slate-800 px-3 py-1.5 rounded-lg text-xs font-semibold">Export Interns CSV</button>
+                        <label class="bg-emerald-100 text-emerald-800 hover:bg-emerald-200 px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">
+                            Import Interns CSV
+                            <input type="file" accept=".csv" onchange="importCsv('interns', event)" class="hidden">
+                        </label>
                         <button type="button" onclick="exportCsv('staff')" class="bg-slate-200 text-slate-800 px-3 py-1.5 rounded-lg text-xs font-semibold">Export Staff CSV</button>
+                        <label class="bg-emerald-100 text-emerald-800 hover:bg-emerald-200 px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">
+                            Import Staff CSV
+                            <input type="file" accept=".csv" onchange="importCsv('staff', event)" class="hidden">
+                        </label>
                     </div>
                 </div>
 
@@ -1680,7 +1689,7 @@
         };
         let siteConfig, domains, domainMeta, interns, staff, tasks, documents, donateConfig, donations, appeals, socialLinks, careers, jobApplications, feedbacks, investigations, initiatives, banners, siteMetrics, impactStats, stories, partners;
         let isAdmin = false;
-
+        let pendingRecoveryOtp = '';
         function loadAll() {
             let saved = {};
             try {
@@ -1912,6 +1921,7 @@
         function sendRecoveryEmail() {
             const email = document.getElementById('rec-email-input').value.trim();
             const msg = document.getElementById('rec-status-msg');
+            const otpWrap = document.getElementById('rec-otp-wrap');
             if (!email) {
                 msg.textContent = 'Please enter your registered official email ID.';
                 msg.className = 'text-xs text-red-600';
@@ -1922,14 +1932,45 @@
                 msg.className = 'text-xs text-red-600';
                 return;
             }
+            pendingRecoveryOtp = String(Math.floor(100000 + Math.random() * 900000));
+            if (otpWrap) otpWrap.classList.remove('hidden');
+
             if (siteConfig.sheetsUrl) {
-                postToSheets({ action: 'recovery', email: email });
-                msg.textContent = 'Recovery request sent to your Google Apps Script email handler.';
+                postToSheets({ action: 'recovery', email: email, otp: pendingRecoveryOtp });
+                msg.textContent = 'Reset code generated and sent via your Google Apps Script email handler.';
                 msg.className = 'text-xs text-emerald-700';
             } else {
-                msg.textContent = 'Google Sheets URL not configured. Use your Backup Code to unlock.';
-                msg.className = 'text-xs text-amber-700';
+                const subject = encodeURIComponent('Fatma Foundation Admin Password Reset Code');
+                const body = encodeURIComponent('Your 6-digit password reset code is: ' + pendingRecoveryOtp + '\n\nEnter this code in the Admin Recovery panel to set a new Admin Access Code.');
+                const mailLink = 'mailto:' + encodeURIComponent(email) + '?subject=' + subject + '&body=' + body;
+                msg.innerHTML = 'Reset code ready! <a href="' + mailLink + '" class="underline font-bold text-primary">Click here to open in Email app</a> (or connect Google Sheets for automatic sending).';
+                msg.className = 'text-xs text-emerald-700';
             }
+        }
+
+        function verifyRecoveryOtp() {
+            const entered = document.getElementById('rec-otp-input').value.trim();
+            const newPass = document.getElementById('rec-new-pass-input').value.trim();
+            const msg = document.getElementById('rec-status-msg');
+            if (!pendingRecoveryOtp || entered !== pendingRecoveryOtp) {
+                msg.textContent = 'Invalid 6-digit reset code.';
+                msg.className = 'text-xs text-red-600';
+                return;
+            }
+            if (!newPass) {
+                msg.textContent = 'Please enter a new Admin Access Code.';
+                msg.className = 'text-xs text-red-600';
+                return;
+            }
+            siteConfig.adminCode = newPass;
+            pendingRecoveryOtp = '';
+            saveAll();
+            isAdmin = true;
+            document.getElementById('rec-otp-wrap').classList.add('hidden');
+            document.getElementById('rec-otp-input').value = '';
+            document.getElementById('rec-new-pass-input').value = '';
+            updateAdminUI();
+            showToast('Admin Access Code reset and unlocked!');
         }
 
         function unlockWithBackupCode() {
@@ -3044,16 +3085,69 @@
             a.click();
         }
 
-        function downloadJsonBackup() {
-            const data = {
-                siteConfig, domains, domainMeta, interns, staff, tasks, documents,
-                donateConfig, donations, appeals, socialLinks, careers, jobApplications, feedbacks, investigations, initiatives, banners, siteMetrics, impactStats, stories, partners
+        function parseCsvLine(line) {
+            const out = [];
+            let cur = '';
+            let inQuotes = false;
+            for (let i = 0; i < line.length; i++) {
+                const ch = line[i];
+                if (ch === '"') {
+                    if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
+                    else { inQuotes = !inQuotes; }
+                } else if (ch === ',' && !inQuotes) {
+                    out.push(cur.trim());
+                    cur = '';
+                } else {
+                    cur += ch;
+                }
+            }
+            out.push(cur.trim());
+            return out;
+        }
+
+        function importCsv(which, e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function () {
+                try {
+                    const text = String(reader.result || '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+                    const lines = text.split('\n').filter(function (l) { return l.trim().length > 0; });
+                    if (lines.length < 2) {
+                        showToast('CSV file has no data rows.', 'error');
+                        return;
+                    }
+                    const headers = parseCsvLine(lines[0]);
+                    const arr = which === 'interns' ? interns : staff;
+                    let added = 0;
+                    for (let i = 1; i < lines.length; i++) {
+                        const vals = parseCsvLine(lines[i]);
+                        const obj = {};
+                        headers.forEach(function (h, idx) {
+                            obj[h] = vals[idx] != null ? vals[idx] : '';
+                        });
+                        if (!obj.name && !obj.id) continue;
+                        if (!obj.id) obj.id = generateId(which === 'interns' ? 'FF-INT-2026' : 'FF-STF-2026', arr);
+                        if (!obj.certNo) obj.certNo = 'CERT-' + obj.id;
+                        if (!obj.status) obj.status = which === 'interns' ? 'Verified' : 'Active';
+                        if (obj.certData == null) obj.certData = '';
+                        if (obj.certName == null) obj.certName = '';
+                        if (obj.certUrl == null) obj.certUrl = '';
+                        const existingIdx = arr.findIndex(function (r) { return r.id === obj.id; });
+                        if (existingIdx >= 0) arr[existingIdx] = Object.assign({}, arr[existingIdx], obj);
+                        else arr.unshift(obj);
+                        added++;
+                    }
+                    saveAll();
+                    renderAdminTables();
+                    renderStats();
+                    showToast('Imported ' + added + ' ' + which + ' record(s) from CSV!');
+                } catch (err) {
+                    showToast('Could not parse CSV file.', 'error');
+                }
             };
-            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-            const a = document.createElement('a');
-            a.href = URL.createObjectURL(blob);
-            a.download = 'fatma-foundation-backup.json';
-            a.click();
+            reader.readAsText(file);
+            e.target.value = '';
         }
 
         /* ================= INITIATIVES ================= */
