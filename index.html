@@ -431,6 +431,9 @@
                         <option value="Upcoming">Upcoming</option>
                         <option value="Completed">Completed</option>
                     </select>
+                    <input type="email" id="in-email" placeholder="Initiative Email ID (optional)" class="px-3 py-2 border border-slate-300 rounded-lg text-sm">
+                    <input type="tel" id="in-phone" placeholder="Initiative Contact Phone (optional)" class="px-3 py-2 border border-slate-300 rounded-lg text-sm">
+                    <div class="hidden lg:block"></div>
                     <textarea id="in-desc" rows="2" required placeholder="Brief description of the initiative" class="sm:col-span-2 lg:col-span-3 px-3 py-2 border border-slate-300 rounded-lg text-sm"></textarea>
                     <input type="text" id="in-programs" placeholder="Programs (comma separated, e.g. Youth Guidance, Career Camps)" class="sm:col-span-2 lg:col-span-2 px-3 py-2 border border-slate-300 rounded-lg text-sm">
                     <div class="flex gap-2">
@@ -784,6 +787,7 @@
                     <div><label class="block text-xs font-semibold mb-1">Primary Color</label><input type="color" id="ed-primary" class="w-full h-10 border rounded-lg"></div>
                     <div><label class="block text-xs font-semibold mb-1">Accent Color</label><input type="color" id="ed-accent" class="w-full h-10 border rounded-lg"></div>
                     <div class="sm:col-span-2"><label class="block text-xs font-semibold mb-1">Footer Copyright Text</label><input type="text" id="ed-footer" class="w-full px-3 py-2 border rounded-lg text-sm"></div>
+                    <div class="sm:col-span-2"><label class="block text-xs font-semibold mb-1">Footer About Text</label><textarea id="ed-footer-about" rows="2" placeholder="Short description shown in footer" class="w-full px-3 py-2 border rounded-lg text-sm"></textarea></div>
                     <div><label class="block text-xs font-semibold mb-1">New Admin Access Code</label><input type="password" id="ed-admin-code" placeholder="Leave blank to keep current" class="w-full px-3 py-2 border rounded-lg text-sm"></div>
                     <div><label class="block text-xs font-semibold mb-1">New Backup Recovery Code</label><input type="password" id="ed-backup-code" placeholder="Leave blank to keep current" class="w-full px-3 py-2 border rounded-lg text-sm"></div>
                     <div class="sm:col-span-2 flex gap-2 pt-2">
@@ -795,9 +799,15 @@
                 <div class="border-t border-slate-200 pt-6 mt-6 space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
-                            <h3 class="text-lg font-bold text-primary">Manage Floating / Announcement Banners</h3>
-                            <p class="text-xs text-slate-500">Add multiple banners, toggle them On/Off (Enable/Disable), or remove them anytime. Active banners appear on the Organization page.</p>
-                        </div>
+                        <h3 id="ftr-name" class="font-extrabold text-white text-sm tracking-wide">FATMA FOUNDATION</h3>
+                        <p id="ftr-hindi" class="text-[11px] text-accent font-semibold">(फतमा फाउण्डेशन)</p>
+                    </div>
+                </div>
+                <p id="ftr-about" class="text-slate-300 leading-relaxed">
+                    A registered non-governmental organization empowering communities in Darbhanga, Bihar through education, healthcare awareness, digital literacy, and dignity.
+                </p>
+                <p id="ftr-reginfo" class="text-[11px] text-slate-400">Reg. No.: 312 / 2015-16 (Bihar)</p>
+            </div>
                     </div>
                     <form onsubmit="handleAddBanner(event)" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
                         <input type="text" id="bn-text" required placeholder="Banner announcement text" class="sm:col-span-2 px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white">
@@ -815,10 +825,16 @@
                             <option value="documents">Button: View Documents</option>
                         </select>
                         <div class="sm:col-span-2 lg:col-span-4 flex flex-wrap items-center justify-between gap-3">
-                            <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
-                                <input type="checkbox" id="bn-enabled" checked class="w-4 h-4 accent-emerald-600">
-                                Enable immediately
-                            </label>
+                            <div class="flex flex-wrap items-center gap-4">
+                                <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+                                    <input type="checkbox" id="bn-enabled" checked class="w-4 h-4 accent-emerald-600">
+                                    Enable immediately
+                                </label>
+                                <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+                                    <input type="checkbox" id="bn-floating" checked class="w-4 h-4 accent-emerald-600">
+                                    Floating (Scrolling text)
+                                </label>
+                            </div>
                             <button type="submit" class="bg-primary text-white px-5 py-2 rounded-lg text-xs font-semibold">+ Add Banner</button>
                         </div>
                     </form>
@@ -1290,11 +1306,11 @@
             <div class="space-y-2.5">
                 <h4 class="text-sm font-bold text-white border-b border-white/15 pb-1.5">Registered Office</h4>
                 <p class="text-slate-300 leading-relaxed">
-                    At-Maharajganj, P.O. Laheriasarai<br>
-                    Dist. Darbhanga – 846001, Bihar
+                    <span id="ftr-address1">At-Maharajganj, P.O. Laheriasarai</span><br>
+                    <span id="ftr-address2">Dist. Darbhanga – 846001, Bihar</span>
                 </p>
-                <p class="text-white font-medium">☎ +91 — 9431253396</p>
-                <p class="text-slate-300 break-all">✉ fatmafoundation.ngo@gmail.com</p>
+                <p class="text-white font-medium">☎ <span id="ftr-phone">+91 — 9431253396</span></p>
+                <p class="text-slate-300 break-all">✉ <span id="ftr-email">fatmafoundation.ngo@gmail.com</span></p>
             </div>
 
             <!-- Col 4: Support CTA -->
@@ -1514,6 +1530,7 @@
                 primary: '#0b2545',
                 accent: '#c59b27',
                 footer: '© 2016 Fatma Foundation (फतमा फाउण्डेशन), Darbhanga, Bihar. All Rights Reserved.',
+                footerAbout: 'A registered non-governmental organization empowering communities in Darbhanga, Bihar through education, healthcare awareness, digital literacy, and dignity.',
                 adminCode: 'FATMA2026',
                 backupCode: 'BACKUP-FF-2026',
                 recoveryEmail: 'fatmafoundation.ngo@gmail.com',
@@ -1655,7 +1672,8 @@
                     text: 'Internship & Volunteer Applications are now open! Register today under the Registration tab.',
                     style: 'red',
                     target: 'register',
-                    enabled: true
+                    enabled: true,
+                    floating: true
                 }
             ],
             siteMetrics: {
@@ -1810,6 +1828,14 @@
             setTxt('hdr-email', siteConfig.email);
             setTxt('hdr-phone', siteConfig.phone);
             setTxt('ftr-text', siteConfig.footer);
+            setTxt('ftr-name', siteConfig.name);
+            setTxt('ftr-hindi', siteConfig.hindi);
+            setTxt('ftr-about', siteConfig.footerAbout);
+            setTxt('ftr-reginfo', siteConfig.regInfo);
+            setTxt('ftr-address1', siteConfig.address1);
+            setTxt('ftr-address2', siteConfig.address2);
+            setTxt('ftr-phone', siteConfig.phone);
+            setTxt('ftr-email', siteConfig.email);
 
             const noticeBar = document.getElementById('site-notice-bar');
             const noticeText = document.getElementById('site-notice-text');
@@ -1838,6 +1864,7 @@
             setVal('ed-primary', siteConfig.primary || '#0b2545');
             setVal('ed-accent', siteConfig.accent || '#c59b27');
             setVal('ed-footer', siteConfig.footer);
+            setVal('ed-footer-about', siteConfig.footerAbout);
             setVal('sheets-url-input', siteConfig.sheetsUrl);
         }
 
@@ -1856,6 +1883,7 @@
             siteConfig.primary = document.getElementById('ed-primary').value;
             siteConfig.accent = document.getElementById('ed-accent').value;
             siteConfig.footer = document.getElementById('ed-footer').value.trim();
+            siteConfig.footerAbout = document.getElementById('ed-footer-about').value.trim();
             const newAdmin = document.getElementById('ed-admin-code').value.trim();
             const newBackup = document.getElementById('ed-backup-code').value.trim();
             if (newAdmin) siteConfig.adminCode = newAdmin;
@@ -1937,7 +1965,7 @@
 
             if (siteConfig.sheetsUrl) {
                 postToSheets({ action: 'recovery', email: email, otp: pendingRecoveryOtp });
-                msg.textContent = 'Reset code generated and sent via your Google Apps Script email handler.';
+                msg.textContent = 'Reset code sent to email id.';
                 msg.className = 'text-xs text-emerald-700';
             } else {
                 const subject = encodeURIComponent('Fatma Foundation Admin Password Reset Code');
@@ -3169,6 +3197,12 @@
                     '<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full shrink-0 ' + statusClass + '">' + escHtml(it.status || 'Active') + '</span>' +
                     '</div>' +
                     '<p class="text-sm text-slate-600 leading-relaxed">' + escHtml(it.desc) + '</p>' +
+                    ((it.email || it.phone)
+                        ? '<div class="flex flex-wrap gap-3 text-xs text-slate-700 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2">' +
+                          (it.email ? '<span><b>✉ Email:</b> ' + escHtml(it.email) + '</span>' : '') +
+                          (it.phone ? '<span><b>☎ Contact:</b> ' + escHtml(it.phone) + '</span>' : '') +
+                          '</div>'
+                        : '') +
                     '<div class="pt-2 border-t border-slate-100">' +
                     '<h4 class="text-xs font-bold uppercase tracking-wide text-slate-500 mb-2">Programs Under ' + escHtml(it.name) + '</h4>' +
                     (progs.length
@@ -3183,6 +3217,11 @@
                     '</div>' +
                     (isAdmin
                         ? '<div class="pt-3 border-t border-slate-200 space-y-2">' +
+                          '<div class="grid sm:grid-cols-2 gap-2">' +
+                          '<input type="email" id="in-edit-email-' + idx + '" value="' + escHtml(it.email || '') + '" placeholder="Initiative Email ID" class="px-3 py-1.5 border border-slate-300 rounded-lg text-xs">' +
+                          '<input type="tel" id="in-edit-phone-' + idx + '" value="' + escHtml(it.phone || '') + '" placeholder="Initiative Contact Phone" class="px-3 py-1.5 border border-slate-300 rounded-lg text-xs">' +
+                          '</div>' +
+                          '<div class="text-right"><button type="button" onclick="updateInitiativeContact(' + idx + ')" class="bg-emerald-700 text-white px-3 py-1 rounded-lg text-xs font-semibold">Save Contact Details</button></div>' +
                           '<div class="flex gap-2">' +
                           '<input type="text" id="in-add-prog-' + idx + '" placeholder="Add new program under this initiative" class="flex-1 px-3 py-1.5 border border-slate-300 rounded-lg text-xs">' +
                           '<button type="button" onclick="addInitiativeProgram(' + idx + ')" class="bg-primary text-white px-3 py-1.5 rounded-lg text-xs font-semibold">Add</button>' +
@@ -3205,6 +3244,8 @@
                 name: document.getElementById('in-name').value.trim(),
                 tagline: document.getElementById('in-tagline').value.trim(),
                 status: document.getElementById('in-status').value,
+                email: document.getElementById('in-email').value.trim(),
+                phone: document.getElementById('in-phone').value.trim(),
                 desc: document.getElementById('in-desc').value.trim(),
                 programs: progList
             });
@@ -3212,6 +3253,16 @@
             renderInitiatives();
             e.target.reset();
             showToast('Initiative added!');
+        }
+
+        function updateInitiativeContact(idx) {
+            const emailEl = document.getElementById('in-edit-email-' + idx);
+            const phoneEl = document.getElementById('in-edit-phone-' + idx);
+            initiatives[idx].email = emailEl ? emailEl.value.trim() : '';
+            initiatives[idx].phone = phoneEl ? phoneEl.value.trim() : '';
+            saveAll();
+            renderInitiatives();
+            showToast('Initiative contact details updated!');
         }
 
         function addInitiativeProgram(idx) {
@@ -3261,10 +3312,13 @@
                 container.innerHTML = activeBanners.map(function (b) {
                     const st = BANNER_STYLES[b.style] || BANNER_STYLES.red;
                     const btnText = BANNER_TARGETS[b.target] || '';
-                    return '<div class="' + st.bg + ' rounded-xl px-3 py-2.5 shadow-sm flex items-center gap-3 overflow-hidden">' +
+                    const isFloating = b.floating !== false;
+                    return '<div class="' + st.bg + ' rounded-xl px-3 py-2.5 shadow-sm flex items-center gap-3">' +
                         '<span class="' + st.badge + ' text-[10px] font-extrabold px-2 py-0.5 rounded-full shrink-0 tracking-wide">' + st.label + '</span>' +
                         '<div class="flex-1 overflow-hidden text-xs sm:text-sm font-semibold">' +
-                        '<span class="banner-scroll">' + escHtml(b.text) + '</span>' +
+                        (isFloating
+                            ? '<span class="banner-scroll">' + escHtml(b.text) + '</span>'
+                            : '<span class="block">' + escHtml(b.text) + '</span>') +
                         '</div>' +
                         (btnText
                             ? '<button type="button" onclick="switchPage(\'' + escHtml(b.target) + '\')" class="bg-white/20 hover:bg-white/30 border border-white/40 text-white text-xs font-bold px-3 py-1 rounded-lg shrink-0 transition">' + btnText + '</button>'
@@ -3277,12 +3331,17 @@
             if (adminList) {
                 adminList.innerHTML = banners.map(function (b, idx) {
                     const st = BANNER_STYLES[b.style] || BANNER_STYLES.red;
+                    const isFloating = b.floating !== false;
                     return '<div class="flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl border border-slate-200 bg-white">' +
                         '<div class="flex items-center gap-2.5 min-w-0 flex-1">' +
                         '<span class="' + st.bg + ' text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0">' + st.label + '</span>' +
                         '<span class="text-xs sm:text-sm text-slate-700 truncate ' + (b.enabled ? 'font-medium' : 'line-through text-slate-400') + '">' + escHtml(b.text) + '</span>' +
                         '</div>' +
                         '<div class="flex items-center gap-2 shrink-0">' +
+                        '<button type="button" onclick="toggleBannerFloating(' + idx + ')" class="px-3 py-1 rounded-lg text-xs font-semibold ' +
+                        (isFloating ? 'bg-blue-100 text-blue-800 hover:bg-blue-200' : 'bg-amber-100 text-amber-800 hover:bg-amber-200') + '">' +
+                        (isFloating ? 'Floating' : 'Static') +
+                        '</button>' +
                         '<button type="button" onclick="toggleBanner(' + idx + ')" class="px-3 py-1 rounded-lg text-xs font-semibold ' +
                         (b.enabled ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200' : 'bg-slate-200 text-slate-700 hover:bg-slate-300') + '">' +
                         (b.enabled ? 'Enabled' : 'Disabled') +
@@ -3302,13 +3361,22 @@
                 text: text,
                 style: document.getElementById('bn-style').value,
                 target: document.getElementById('bn-target').value,
-                enabled: document.getElementById('bn-enabled').checked
+                enabled: document.getElementById('bn-enabled').checked,
+                floating: document.getElementById('bn-floating').checked
             });
             saveAll();
             renderBanners();
             e.target.reset();
             document.getElementById('bn-enabled').checked = true;
+            document.getElementById('bn-floating').checked = true;
             showToast('Banner added!');
+        }
+
+        function toggleBannerFloating(idx) {
+            banners[idx].floating = (banners[idx].floating === false);
+            saveAll();
+            renderBanners();
+            showToast(banners[idx].floating ? 'Banner set to Floating.' : 'Banner set to Static.');
         }
 
         function toggleBanner(idx) {
