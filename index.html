@@ -631,7 +631,10 @@
                 <!-- Sub-Tab 1: Interns & Volunteers -->
                 <div id="admin-panel-interns" class="space-y-4">
                     <div>
-                        <h3 class="text-sm font-bold text-primary mb-2">Intern / Volunteer Records</h3>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <h3 class="text-sm font-bold text-primary">Intern / Volunteer Records</h3>
+                            <input type="text" id="admin-intern-search" oninput="renderAdminTables()" placeholder="Search by name, ID, cert no., domain, phone..." class="w-full sm:w-80 px-3 py-1.5 border border-slate-300 rounded-lg text-xs focus:outline-none focus:border-primary">
+                        </div>
                         <div class="overflow-x-auto border border-slate-200 rounded-xl">
                             <table class="w-full text-left text-xs">
                                 <thead class="bg-slate-100 text-slate-700 font-semibold">
@@ -653,7 +656,10 @@
                 <!-- Sub-Tab 2: Staff & Trainers -->
                 <div id="admin-panel-staff" class="hidden space-y-4">
                     <div>
-                        <h3 class="text-sm font-bold text-primary mb-2">Employee / Trainer Records</h3>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <h3 class="text-sm font-bold text-primary">Employee / Trainer Records</h3>
+                            <input type="text" id="admin-staff-search" oninput="renderAdminTables()" placeholder="Search by name, ID, cert no., dept, role..." class="w-full sm:w-80 px-3 py-1.5 border border-slate-300 rounded-lg text-xs focus:outline-none focus:border-primary">
+                        </div>
                         <div class="overflow-x-auto border border-slate-200 rounded-xl">
                             <table class="w-full text-left text-xs">
                                 <thead class="bg-slate-100 text-slate-700 font-semibold">
@@ -2350,9 +2356,19 @@
         }
 
         function renderAdminTables() {
+            const internQueryEl = document.getElementById('admin-intern-search');
+            const internQ = internQueryEl ? internQueryEl.value.trim().toLowerCase() : '';
             const it = document.getElementById('admin-interns-tbody');
             if (it) {
-                it.innerHTML = interns.map(function (x, i) {
+                const matchedInterns = interns.map(function (x, i) { return { x: x, i: i }; }).filter(function (entry) {
+                    if (!internQ) return true;
+                    const x = entry.x;
+                    return [x.id, x.certNo, x.name, x.domain, x.college, x.phone, x.email, x.status].some(function (val) {
+                        return val && String(val).toLowerCase().includes(internQ);
+                    });
+                });
+                it.innerHTML = matchedInterns.map(function (entry) {
+                    const x = entry.x, i = entry.i;
                     return '<tr>' +
                         '<td class="p-3 font-mono"><div>' + escHtml(x.id) + '</div><div class="text-[11px] text-slate-500">' + escHtml(x.certNo || '-') + '</div></td>' +
                         '<td class="p-3 font-semibold">' + escHtml(x.name) + '</td>' +
@@ -2364,12 +2380,22 @@
                         '<button type="button" onclick="openRecordModal(\'intern\',' + i + ')" class="text-primary font-semibold hover:underline">Edit</button>' +
                         '<button type="button" onclick="deleteRecord(\'intern\',' + i + ')" class="text-red-600 font-semibold hover:underline">Delete</button>' +
                         '</td></tr>';
-                }).join('') || '<tr><td colspan="6" class="p-4 text-center text-slate-400">No records.</td></tr>';
+                }).join('') || '<tr><td colspan="6" class="p-4 text-center text-slate-400">' + (internQ ? 'No matching intern records found.' : 'No records.') + '</td></tr>';
             }
 
+            const staffQueryEl = document.getElementById('admin-staff-search');
+            const staffQ = staffQueryEl ? staffQueryEl.value.trim().toLowerCase() : '';
             const st = document.getElementById('admin-staff-tbody');
             if (st) {
-                st.innerHTML = staff.map(function (x, i) {
+                const matchedStaff = staff.map(function (x, i) { return { x: x, i: i }; }).filter(function (entry) {
+                    if (!staffQ) return true;
+                    const x = entry.x;
+                    return [x.id, x.certNo, x.name, x.type, x.designation, x.department, x.phone, x.email, x.status].some(function (val) {
+                        return val && String(val).toLowerCase().includes(staffQ);
+                    });
+                });
+                st.innerHTML = matchedStaff.map(function (entry) {
+                    const x = entry.x, i = entry.i;
                     return '<tr>' +
                         '<td class="p-3 font-mono"><div>' + escHtml(x.id) + '</div><div class="text-[11px] text-slate-500">' + escHtml(x.certNo || '-') + '</div></td>' +
                         '<td class="p-3"><div class="font-semibold">' + escHtml(x.name) + '</div><div class="text-[11px] text-slate-500">' + escHtml(x.type) + ' • ' + escHtml(x.designation) + '</div></td>' +
@@ -2381,7 +2407,7 @@
                         '<button type="button" onclick="openRecordModal(\'staff\',' + i + ')" class="text-primary font-semibold hover:underline">Edit</button>' +
                         '<button type="button" onclick="deleteRecord(\'staff\',' + i + ')" class="text-red-600 font-semibold hover:underline">Delete</button>' +
                         '</td></tr>';
-                }).join('') || '<tr><td colspan="6" class="p-4 text-center text-slate-400">No records.</td></tr>';
+                }).join('') || '<tr><td colspan="6" class="p-4 text-center text-slate-400">' + (staffQ ? 'No matching staff records found.' : 'No records.') + '</td></tr>';
             }
         }
 
