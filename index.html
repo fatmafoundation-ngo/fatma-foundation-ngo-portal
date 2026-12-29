@@ -683,7 +683,7 @@
                     <div id="admin-domains-list" class="flex flex-wrap gap-2"></div>
                 </div>
 
-                <!-- Sub-Tab 3: Google Sheets & JSON Backup -->
+                <!-- Sub-Tab 4: Google Sheets & JSON Backup -->
                 <div id="admin-panel-backup" class="hidden grid md:grid-cols-2 gap-5">
                     <div class="space-y-3">
                         <h3 class="text-sm font-bold text-primary">Google Sheets Auto-Backup &amp; Recovery Email</h3>
@@ -799,15 +799,9 @@
                 <div class="border-t border-slate-200 pt-6 mt-6 space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
-                        <h3 id="ftr-name" class="font-extrabold text-white text-sm tracking-wide">FATMA FOUNDATION</h3>
-                        <p id="ftr-hindi" class="text-[11px] text-accent font-semibold">(फतमा फाउण्डेशन)</p>
-                    </div>
-                </div>
-                <p id="ftr-about" class="text-slate-300 leading-relaxed">
-                    A registered non-governmental organization empowering communities in Darbhanga, Bihar through education, healthcare awareness, digital literacy, and dignity.
-                </p>
-                <p id="ftr-reginfo" class="text-[11px] text-slate-400">Reg. No.: 312 / 2015-16 (Bihar)</p>
-            </div>
+                            <h3 class="text-base font-bold text-primary">Multiple Floating / Alert Banners</h3>
+                            <p class="text-xs text-slate-500">Add, toggle between Floating &amp; Static, enable/disable, or remove announcement banners on the Organization page.</p>
+                        </div>
                     </div>
                     <form onsubmit="handleAddBanner(event)" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
                         <input type="text" id="bn-text" required placeholder="Banner announcement text" class="sm:col-span-2 px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white">
@@ -1280,14 +1274,14 @@
                         </svg>
                     </div>
                     <div>
-                        <h3 class="font-extrabold text-white text-sm tracking-wide">FATMA FOUNDATION</h3>
-                        <p class="text-[11px] text-accent font-semibold">(फतमा फाउण्डेशन)</p>
+                        <h3 id="ftr-name" class="font-extrabold text-white text-sm tracking-wide">FATMA FOUNDATION</h3>
+                        <p id="ftr-hindi" class="text-[11px] text-accent font-semibold">(फतमा फाउण्डेशन)</p>
                     </div>
                 </div>
-                <p class="text-slate-300 leading-relaxed">
+                <p id="ftr-about" class="text-slate-300 leading-relaxed">
                     A registered non-governmental organization empowering communities in Darbhanga, Bihar through education, healthcare awareness, digital literacy, and dignity.
                 </p>
-                <p class="text-[11px] text-slate-400">Reg. No.: 312 / 2015-16 (Bihar)</p>
+                <p id="ftr-reginfo" class="text-[11px] text-slate-400">Reg. No.: 312 / 2015-16 (Bihar)</p>
             </div>
 
             <!-- Col 2: Quick Links -->
@@ -3176,6 +3170,21 @@
             };
             reader.readAsText(file);
             e.target.value = '';
+        }
+
+        function downloadJsonBackup() {
+            const payload = {
+                siteConfig, domains, domainMeta, interns, staff, tasks, documents,
+                donateConfig, donations, appeals, socialLinks, careers, jobApplications,
+                feedbacks, investigations, initiatives, banners, siteMetrics, impactStats,
+                stories, partners
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'fatma-foundation-backup.json';
+            a.click();
+            showToast('JSON Backup downloaded!');
         }
 
         /* ================= INITIATIVES ================= */
